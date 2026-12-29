@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Shreeraj Shivaji Khodave, a Computer Science student interested in SQL, databases and web development.">
+  <meta name="theme-color" content="#f4efe7">
+  <title>Shreeraj Khodave | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --surface: #fffaf3;
+      --surface-light: #efe5d8;
+      --text: #24312f;
+      --muted: #64706d;
+      --accent: #c85f3d;
+      --accent-2: #d19a2d;
+      --border: rgba(36, 49, 47, .16);
+      --max-width: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      background:
+        radial-gradient(circle at 12% 9%, rgba(200, 95, 61, .11), transparent 20rem),
+        radial-gradient(circle at 88% 40%, rgba(209, 154, 45, .09), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .container { width: min(var(--max-width), 90%); margin-inline: auto; }
+    img { max-width: 100%; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(36, 49, 47, .96);
+      border-bottom: 3px solid var(--accent);
+      box-shadow: 0 8px 28px rgba(36, 49, 47, .16);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      color: var(--surface); text-decoration: none; font-size: 1.1rem;
+      font-weight: 800; letter-spacing: -.03em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: #d7dedb; text-decoration: none; font-size: .94rem;
+      font-weight: 600; transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+
+    .hero {
+      min-height: 660px; display: grid; grid-template-columns: 1.4fr .8fr;
+      align-items: center; gap: 64px; padding-block: 88px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--accent); text-transform: uppercase; letter-spacing: .16em;
+      font-size: .76rem; font-weight: 800; margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--accent); }
+    h1 {
+      max-width: 760px; font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 6.6vw, 5.7rem); font-weight: 500;
+      line-height: .98; letter-spacing: -.055em; margin-bottom: 24px;
+    }
+    h1 span {
+      color: var(--accent); font-style: italic;
+    }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.15rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 21px; border-radius: 999px;
+      text-decoration: none; font-weight: 750; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #fffaf3; background: var(--accent); }
+    .button-primary:hover { background: #ac4c2f; }
+    .button-secondary { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,.32); }
+
+    .profile-wrap {
+      justify-self: center; width: min(290px, 100%); aspect-ratio: 1;
+      border-radius: 52% 48% 46% 54% / 49% 53% 47% 51%; padding: 9px;
+      background: var(--accent);
+      box-shadow: 12px 14px 0 rgba(209, 154, 45, .38);
+      transform: rotate(-2deg);
+    }
+    .profile-wrap img {
+      width: 100%; height: 100%; display: block; object-fit: cover;
+      border-radius: 52% 48% 46% 54% / 49% 53% 47% 51%; border: 5px solid var(--bg); background: var(--surface);
+    }
+
+    section.content-section { padding-block: 82px; border-top: 1px solid var(--border); }
+    .section-kicker {
+      color: var(--accent); text-transform: uppercase; letter-spacing: .15em;
+      font-size: .75rem; font-weight: 800; margin-bottom: 9px;
+    }
+    h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 500; letter-spacing: -.045em; line-height: 1.15; margin-bottom: 30px; }
+    h3 { font-size: 1.2rem; line-height: 1.35; margin-bottom: 12px; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; }
+    .about-copy p { color: var(--muted); font-size: 1.04rem; }
+    .about-copy p + p { margin-top: 16px; }
+    .education-card, .project-card, .contact-card {
+      background: rgba(255, 250, 243, .78);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(65, 55, 44, .07);
+    }
+    .education-card { padding: 26px; }
+    .education-card p { color: var(--muted); }
+    .education-card .college { color: var(--text); font-weight: 700; margin-top: 8px; }
+
+    .skills-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; }
+    .skills-list li {
+      padding: 16px 18px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.38); color: var(--text); font-weight: 650;
+    }
+    .skills-list li::before { content: "✦"; color: var(--accent); margin-right: 9px; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .project-card { padding: 25px; display: flex; flex-direction: column; min-height: 280px; transition: transform .22s, border-color .22s; }
+    .project-card:hover { transform: translateY(-6px) rotate(-.3deg); border-color: rgba(200,95,61,.55); }
+    .project-card:nth-child(2) { transform: rotate(.35deg); }
+    .project-card:nth-child(2):hover { transform: translateY(-6px) rotate(.35deg); }
+    .project-number { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .12em; margin-bottom: 22px; }
+    .project-card p { color: var(--muted); font-size: .96rem; flex: 1; }
+    .tech { color: var(--accent); font-size: .82rem; font-weight: 700; margin-top: 20px; }
+
+    .contact-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 38px; align-items: start; }
+    .contact-intro p { color: var(--muted); }
+    .contact-card { padding: 28px; }
+    form { display: grid; gap: 16px; }
+    label { color: var(--text); font-weight: 700; font-size: .92rem; }
+    input, textarea {
+      width: 100%; margin-top: 7px; padding: 13px 14px; color: var(--text);
+      background: rgba(255, 250, 243, .74); border: 1px solid var(--border); border-radius: 9px;
+      font: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,95,61,.12); }
+    textarea { resize: vertical; min-height: 130px; }
+    button {
+      border: 0; border-radius: 999px; padding: 13px 20px; background: var(--accent);
+      color: #fffaf3; font: inherit; font-weight: 800; cursor: pointer;
+    }
+    button:hover { background: #ac4c2f; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      background: #24312f;
+      color: #f4efe7;
+      text-align: center;
+      font-size: .92rem;
+    }
+    footer .container {
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 2px 16px;
+    }
+    footer p { margin: 0; }
+    footer a { color: #f2bc9f; text-decoration: none; margin: 0 7px; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 1024px) {
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-card:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 850px) {
+      html { scroll-padding-top: 135px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 72px; }
+      .profile-wrap { grid-row: 1; width: 220px; }
+      .about-grid, .contact-layout { grid-template-columns: 1fr; }
+      .skills-list { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card, .project-card:last-child { grid-column: auto; min-height: 0; }
+      .project-card:nth-child(2), .project-card:nth-child(2):hover { transform: none; }
+    }
+    @media (max-width: 560px) {
+      .nav { align-items: flex-start; flex-direction: column; padding-block: 16px; gap: 12px; }
+      .nav-links { width: 100%; flex-wrap: wrap; gap: 10px 18px; }
+      .nav-links a { font-size: .88rem; }
+      .hero { padding-block: 55px; }
+      h1 { font-size: clamp(2.55rem, 13vw, 4rem); }
+      .hero-copy { font-size: 1.03rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      section.content-section { padding-block: 60px; }
+      .skills-list { grid-template-columns: 1fr; }
+      .contact-card { padding: 19px; }
+      footer { padding-block: 20px; }
+      footer .container { gap: 0 10px; }
+    }
+    @media (max-width: 380px) {
+      .container { width: min(var(--max-width), 94%); }
+      .nav-links { gap: 8px 14px; }
+      .profile-wrap { width: 190px; }
+      .education-card { padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">Shreeraj<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Final-year Computer Science student</p>
+        <h1 id="hero-title">Hi, I'm <span>Shreeraj Khodave.</span></h1>
+        <p class="hero-copy">I like making databases tidy, queries useful, and web pages easy to use. I am interested in SQL, database development, and building practical web applications.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my projects</a>
+          <a class="button button-secondary" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <div class="profile-wrap">
+        <img src="https://github.com/Shreeraj93.png" alt="Portrait of Shreeraj Shivaji Khodave">
+      </div>
+    </section>
+
+    <section class="content-section" id="about" aria-labelledby="about-title">
+      <p class="section-kicker">Introduction</p>
+      <h2 id="about-title">A little about me</h2>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I'm most comfortable working with SQL and databases. I enjoy turning messy information into tables, queries, and reports that actually help someone make a decision.</p>
+          <p>I'm looking for an SQL or database internship where I can learn from a team and contribute useful work from day one.</p>
+        </div>
+        <div class="education-card">
+          <p class="section-kicker">Education</p>
+          <h3>Bachelor of Technology (Bcs) / Bachelor in Computer Science</h3>
+          <p class="college">Annasaheb Magar College, Pune</p>
+          <p>Expected graduation: 2027 | CGPA: 8.37</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills" aria-labelledby="skills-title">
+      <p class="section-kicker">My toolkit</p>
+      <h2 id="skills-title">Things I work with</h2>
+      <ul class="skills-list">
+        <li>MySQL and SQL</li>
+        <li>Python</li>
+        <li>HTML and CSS</li>
+        <li>JavaScript and TypeScript</li>
+        <li>DBMS and ER Diagrams</li>
+        <li>Joins, Views and Subqueries</li>
+        <li>Normalization and Aggregations</li>
+        <li>VS Code and MySQL Workbench</li>
+      </ul>
+    </section>
+
+    <section class="content-section" id="projects" aria-labelledby="projects-title">
+      <p class="section-kicker">Selected work</p>
+      <h2 id="projects-title">A few projects I've made</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <p class="project-number">PROJECT 01</p>
+          <h3>Real-Time Virtual Queue</h3>
+          <p>A college admission queue platform built with HTML, CSS, JavaScript, Node.js, Express.js, and PostgreSQL.</p>
+          <p class="tech">HTML · CSS · JavaScript · Node.js · PostgreSQL</p>
+        </article>
+        <article class="project-card">
+          <p class="project-number">PROJECT 02</p>
+          <h3>Student Management System</h3>
+          <p>A relational MySQL database for student, course, and faculty records with reports, joins, aggregates, and normalization.</p>
+          <p class="tech">MySQL · MySQL Workbench · SQL</p>
+        </article>
+        <article class="project-card">
+          <p class="project-number">PROJECT 03</p>
+          <h3>House Rental Management</h3>
+          <p>A responsive rental application for property, tenant, owner, and booking information with Python and MySQL integration.</p>
+          <p class="tech">HTML · CSS · Python · MySQL</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact" aria-labelledby="contact-title">
+      <p class="section-kicker">Get in touch</p>
+      <h2 id="contact-title">Say hello</h2>
+      <div class="contact-layout">
+        <div class="contact-intro">
+          <h3>Have a project or opportunity?</h3>
+          <p>Feel free to send me a message. I'd be happy to connect and discuss learning or project opportunities.</p>
+        </div>
+        <div class="contact-card">
+          <form action="mailto:shreeraj.khodave092@gmail.com" method="post" enctype="text/plain">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Shreeraj Shivaji Khodave</p>
+      <p><a href="mailto:shreeraj.khodave092@gmail.com">Email</a> · <a href="https://github.com/Shreeraj93/" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
